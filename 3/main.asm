@@ -17,6 +17,7 @@ _start:
     mov rdx, 64
     syscall
     mov r12, rax
+    mov byte r13, [buffer]
 
     mov rax, 1
     mov rdi, 1
@@ -28,6 +29,13 @@ _start:
     mov rdi, 1
     mov rsi, buffer
     mov rdx, r12
+    syscall
+
+    mov rax, 1
+    mov rdi, 1
+    add r13, 32
+    mov rsi, r13
+    mov rdx, 1
     syscall
     
     mov rax, 60
